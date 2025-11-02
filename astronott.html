@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitra Cai Selaras - by Reza Alfiyana</title>
+    <!-- Memuat Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font 'Space Grotesk' untuk tema luar angkasa --><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Tailwind untuk font dan warna kustom --><script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Space Grotesk', 'sans-serif'],
+            },
+            colors: {
+              'space-dark': '#0f172a', // Biru malam yang pekat
+              'space-light': '#1e293b', // Biru sedikit lebih terang
+              'space-accent': '#9333ea', // Ungu nebula
+              'planet-blue': '#4c51bf', // Biru untuk planet
+              'planet-orange': '#f59e0b', // Oranye untuk planet
+            },
+            animation: {
+              'fade-in': 'fadeIn 1s ease-out forwards',
+              'float': 'float 8s ease-in-out infinite',
+              'twinkle': 'twinkle 4s ease-in-out infinite',
+              'star-move': 'starMove 15s linear infinite',
+              'planet-orbit': 'planetOrbit 30s linear infinite',
+              'planet-spin': 'planetSpin 15s linear infinite',
+              'planet-float': 'planetFloat 10s ease-in-out infinite',
+            }
+          },
+          keyframes: {
+            fadeIn: {
+              'from': { opacity: '0', transform: 'translateY(20px)' },
+              'to': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+              '50%': { transform: 'translateY(-25px) rotate(3deg)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.6', transform: 'scale(0.9)' },
+              '50%': { opacity: '1', transform: 'scale(1)' },
+            },
+            starMove: {
+                '0%': { transform: 'translateX(0) translateY(0)' },
+                '25%': { transform: 'translateX(10px) translateY(5px)' },
+                '50%': { transform: 'translateX(-5px) translateY(10px)' },
+                '75%': { transform: 'translateX(5px) translateY(-5px)' },
+                '100%': { transform: 'translateX(0) translateY(0)' },
+            },
+            planetOrbit: {
+                '0%': { transform: 'rotate(0deg) translateX(150px) rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg) translateX(150px) rotate(-360deg)' },
+            },
+            planetSpin: {
+                '0%': { transform: 'rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg)' },
+            },
+            planetFloat: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- CSS Kustom untuk scrollbar dan animasi latar --><style>
+      body {
+        /* Latar belakang gradasi luar angkasa */
+        background: linear-gradient(135deg, #020024 0%, #0a0a5e 35%, #0f172a 100%);
+        overflow-x: hidden; /* Mencegah scroll horizontal dari animasi */
+        position: relative;
+      }
+
+      /* Kustomisasi scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #9333ea;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a855f7;
+      }
+
+      /* Kelas untuk bintang-bintang kecil yang tersebar */
+      .star {
+        position: absolute;
+        background-color: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle 3s ease-in-out infinite alternate, star-move 15s linear infinite;
+      }
+      .star-small { width: 2px; height: 2px; }
+      .star-medium { width: 3px; height: 3px; }
+      .star-large { width: 4px; height: 4px; }
+    </style>
+</head>
+<body class="bg-space-dark text-gray-200 min-h-screen antialiased">
+
+    <!-- Elemen Animasi Latar Belakang --><!-- Elemen-elemen ini akan melayang di belakang konten --><div class="absolute inset-0 z-0 overflow-hidden">
+        <!-- Bintang-bintang background --><div class="star star-small" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+        <div class="star star-medium" style="top: 5%; left: 80%; animation-delay: 1s;"></div>
+        <div class="star star-large" style="top: 20%; left: 40%; animation-delay: 2s;"></div>
+        <div class="star star-small" style="top: 30%; left: 90%; animation-delay: 0.5s;"></div>
+        <div class="star star-medium" style="top: 45%; left: 5%; animation-delay: 1.5s;"></div>
+        <div class="star star-large" style="top: 60%; left: 70%; animation-delay: 2.5s;"></div>
+        <div class="star star-small" style="top: 70%; left: 25%; animation-delay: 0.3s;"></div>
+        <div class="star star-medium" style="top: 85%; left: 50%; animation-delay: 1.2s;"></div>
+        <div class="star star-large" style="top: 95%; left: 10%; animation-delay: 2.2s;"></div>
+        <div class="star star-small" style="top: 15%; left: 60%; animation-delay: 0.7s;"></div>
+        <div class="star star-medium" style="top: 35%; left: 30%; animation-delay: 1.7s;"></div>
+        <div class="star star-large" style="top: 55%; left: 85%; animation-delay: 2.7s;"></div>
+        <div class="star star-small" style="top: 80%; left: 65%; animation-delay: 0.9s;"></div>
+        <div class="star star-medium" style="top: 25%; left: 50%; animation-delay: 1.9s;"></div>
+        <div class="star star-large" style="top: 40%; left: 10%; animation-delay: 2.9s;"></div>
+
+        <!-- Emot-emot melayang --><div class="absolute top-[10%] left-[5%] text-4xl opacity-70 animate-float" style="animation-duration: 9s;">👨‍🚀</div>
+        <div class="absolute top-[20%] right-[10%] text-3xl opacity-60 animate-float" style="animation-duration: 11s;">🚀</div>
+        <div class="absolute top-[40%] left-[2%] text-5xl opacity-80 animate-float" style="animation-duration: 7s;">👽</div>
+        <div class="absolute top-[60%] right-[5%] text-4xl opacity-75 animate-float" style="animation-duration: 10s;">💫</div>
+        <div class="absolute top-[80%] left-[15%] text-3xl opacity-65 animate-float" style="animation-duration: 12s;">🌟</div>
+        <div class="absolute top-[5%] left-[50%] text-2xl opacity-50 animate-float" style="animation-duration: 8s;">🛰️</div>
+        <div class="absolute bottom-[10%] right-[15%] text-4xl opacity-70 animate-float" style="animation-duration: 9.5s;">✨</div>
+        <div class="absolute top-[30%] right-[30%] text-3xl opacity-60 animate-float" style="animation-duration: 11.5s;">🌌</div>
+
+
+        <!-- Planet Berputar dan Bergerak --><div class="absolute top-[20%] left-[70%] w-24 h-24 bg-planet-blue rounded-full shadow-lg flex items-center justify-center animate-planet-float" style="animation-duration: 15s;">
+            <div class="w-16 h-16 bg-planet-orange rounded-full animate-planet-spin"></div>
+        </div>
+        <div class="absolute bottom-[15%] left-[20%] w-32 h-32 bg-gray-700 rounded-full shadow-lg flex items-center justify-center animate-planet-float" style="animation-duration: 12s;">
+            <div class="w-20 h-20 bg-gray-500 rounded-full animate-planet-spin"></div>
+            <!-- Cincin Planet --><div class="absolute w-40 h-8 bg-gray-400 rounded-full transform -rotate-45 opacity-70"></div>
+        </div>
+    </div>
+
+    <!-- Konten Utama --><div class="relative z-10 container mx-auto px-4 py-16">
+
+      <!-- Header --><header class="text-center mb-16 animate-fade-in" style="animation-delay: 0.2s;">
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-widest uppercase bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-300 to-space-accent">
+          MITRA CAI SELARAS
+        </h1>
+        <p class="text-xl text-gray-300">by Reza Alfiyana</p>
+      </header>
+
+      <!-- Pemutar Musik --><div class="flex justify-center mb-12 animate-fade-in" style="animation-delay: 0.4s;">
+        <div class="bg-space-light/80 backdrop-blur-sm p-4 rounded-lg shadow-2xl flex items-center space-x-4 border border-space-light">
+          <button id="playPauseBtn" class="bg-space-accent p-3 rounded-full text-white transition-all duration-300 hover:bg-purple-700 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-purple-400">
+            <!-- Ikon Play (SVG) --><svg id="playIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3l14 9-14 9V3z" />
+            </svg>
+            <!-- Ikon Pause (SVG) - tersembunyi --><svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6" />
+            </svg>
+          </button>
+          <span class="text-gray-300 font-medium">Putar Musik Latar</span>
+        </div>
+        <!-- Audio Player - Ganti 'src' dengan link musik Anda --><audio id="bgMusic" loop>
+          <source src="ganti-dengan-url-musik-kamu.mp3" type="audio/mpeg">
+          Browser Anda tidak mendukung elemen audio.
+        </audio>
+      </div>
+
+      <!-- Galeri Foto (Pindah ke atas) --><section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 text-center animate-fade-in" style="animation-delay: 0.6s;">Galeri Foto</h2>
+        <!-- Diubah menjadi 2 kolom dan dibatasi lebarnya agar lebih rapi -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          
+          <!-- Foto 1 - Ganti 'src' (Potret) -->
+          <div class="bg-space-light/80 backdrop-blur-sm p-4 rounded-lg shadow-2xl overflow-hidden transition-all duration-300 hover:shadow-space-accent/50 hover:scale-105 animate-fade-in border border-space-light" style="animation-delay: 0.8s;">
+            <!-- Placeholder diubah ke potret (400x600) dan aspect-square dihapus, diganti aspect-[3/4] -->
+            <img src="WhatsApp Image 2025-11-01 at 09.06.37_153b227a.jpg" alt="Foto Astronot 1 (Potret)" class="w-full h-auto rounded-md object-cover aspect-[3/4]">
+          </div>
+          
+          <!-- Foto 2 - Ganti 'src' (Potret) -->
+          <div class="bg-space-light/80 backdrop-blur-sm p-4 rounded-lg shadow-2xl overflow-hidden transition-all duration-300 hover:shadow-space-accent/50 hover:scale-105 animate-fade-in border border-space-light" style="animation-delay: 1.0s;">
+            <!-- Placeholder diubah ke potret (400x600) dan aspect-square dihapus, diganti aspect-[3/4] -->
+            <img src="WhatsApp Image 2025-11-01 at 09.06.39_9fd60acb.jpg" alt="Foto Astronot 2 (Potret)" class="w-full h-auto rounded-md object-cover aspect-[3/4]">
+          </div>
+
+          <!-- Foto 3 Dihapus -->
+
+        </div>
+      </section>
+
+      <!-- Galeri Video (Pindah ke bawah) - Delay animasi disesuaikan -->
+      <section class="mb-16 animate-fade-in" style="animation-delay: 1.2s;">
+        <h2 class="text-3xl font-bold mb-6 text-center">Video Perjalanan</h2>
+        <div class="aspect-video bg-space-light rounded-lg shadow-2xl overflow-hidden transition-all duration-300 hover:shadow-space-accent/50 hover:scale-[1.02] border border-space-light">
+          <!-- Video Player - Ganti 'src' dan 'poster' --><video controls class="w-full h-full object-cover" poster="https://placehold.co/1920x1080/0f172a/white?text=Video+Landscape+Anda">
+            <source src="WhatsApp Video 2025-11-01 at 08.35.54_c57d269b.mp4" type="video/mp4">
+            Browser Anda tidak mendukung tag video.
+          </video>
+        </div>
+      </section>
+      
+
+      <!-- Footer - Delay animasi disesuaikan -->
+      <footer class="text-center text-gray-500 mt-20 pb-8 animate-fade-in" style="animation-delay: 1.4s;">
+        &copy; 2025 Dibuat oleh Reza Alfiyana.
+      </footer>
+
+    </div>
+
+    <!-- JavaScript untuk Pemutar Musik dan Bintang --><script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const music = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+
+        playBtn.addEventListener('click', () => {
+          if (music.paused) {
+            music.play();
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+          } else {
+            music.pause();
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+          }
+        });
+
+        // Catatan: Banyak browser modern memblokir autoplay audio.
+        // Interaksi pertama pengguna (klik) diperlukan untuk memutar audio.
+
+        // Menghidupkan opacity bintang setelah DOM dimuat
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+            star.style.opacity = Math.random() * 0.7 + 0.3; // Opacity acak antara 0.3 dan 1
+        });
+      });
+    </script>
+</body>
+</html>
+
